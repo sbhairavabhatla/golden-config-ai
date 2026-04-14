@@ -1,0 +1,21 @@
+# VSAT Master Configuration - Simple & Minimal
+# This file defines which VSATs to monitor and sync
+# Keep it simple - only essential VSAT information here
+# Detailed configuration is in vsat_config.yaml
+
+version: "1.0"
+
+# VSATs to monitor and sync
+# Format: name, url, enabled (that's it!)
+vsats:
+  - name: SasiK-10
+    url: https://github.com/SasiK-10
+    enabled: true
+
+  # Add more VSATs here:
+  # - name: another_team
+  #   url: https://gitlab.verizon.com/another_team
+  #   enabled: true
+  # - name: github_org
+  #   url: https://github.com/my-organization
+  #   enabled: true

@@ -1,0 +1,24 @@
+services:
+  golden-config-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: golden-config-ai:latest
+    container_name: golden-config-ai
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - gca-db:/app/config_data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  gca-db:
+    driver: local
